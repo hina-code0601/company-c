@@ -22,11 +22,37 @@
     --text-muted:  oklch(62% 0.015 55);
     --border:      oklch(90% 0.018 50);
     --border-soft: oklch(94% 0.012 50);
+    --pink-accent:  oklch(72% 0.09 12);
+    --pink-surface: oklch(99% 0.005 55);
+    --green-accent: oklch(58% 0.09 148);
+    --bg-surface:   oklch(99% 0.005 55);
+    --bg-alt:       oklch(96.5% 0.014 50);
+    --border-accent: oklch(72% 0.09 12 / 0.3);
+    --text-accent:   oklch(72% 0.09 12);
+    --pinkfocus:    oklch(72% 0.09 12 / 0.15);
+    --greenfocus:   oklch(58% 0.09 148 / 0.15);
+    --textlight:    oklch(75% 0.012 55);
+    --bgoverlay:    oklch(98.5% 0.008 55 / 0.92);
+    --borderlight:  oklch(95% 0.01 50);
+    --accent:      oklch(72% 0.09 12);
+    --accent-soft: oklch(94% 0.03 12);
+    --surface:     oklch(99% 0.005 55);
+    --surface-alt: oklch(96.5% 0.014 50);
+    --shadow-sm:   0 2px 8px oklch(30% 0.01 55 / 0.06);
+    --shadow-md:   0 8px 24px oklch(30% 0.01 55 / 0.1);
+    --shadow-lg:   0 16px 48px oklch(30% 0.01 55 / 0.12);
     --ff-display:  'Shippori Mincho', serif;
     --ff-latin:    'Cormorant Garamond', serif;
     --ff-body:     'Noto Sans JP', sans-serif;
     --radius:      12px;
     --radius-lg:   20px;
+    --space-xs:    4px;
+    --space-sm:    8px;
+    --space-md:    16px;
+    --space-lg:    24px;
+    --space-xl:    40px;
+    --space-2xl:   64px;
+    --space-3xl:   96px;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,8 +72,8 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 24px;
-    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    padding: var(--space-md) var(--space-lg);
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s, padding 0.3s;
   }
   nav.scrolled {
     background: oklch(98.5% 0.008 55 / 0.88);
@@ -71,9 +97,17 @@
     font-size: 12px; letter-spacing: 0.08em;
     color: var(--text-mid); text-decoration: none;
     font-weight: 400;
-    transition: color 0.2s;
+    transition: color 0.2s, opacity 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 1px; background: var(--pink);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
   }
   .nav-links a:hover { color: var(--pink); }
+  .nav-links a:hover::after { transform: scaleX(1); }
   .nav-cta {
     font-size: 12px; letter-spacing: 0.1em;
     padding: 9px 18px;
@@ -81,11 +115,11 @@
     border-radius: 40px;
     color: var(--pink);
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s;
     font-family: var(--ff-body);
     white-space: nowrap;
   }
-  .nav-cta:hover { background: var(--pink); color: white; }
+  .nav-cta:hover { background: var(--pink); color: white; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 
   .nav-hamburger {
     display: none;
@@ -244,29 +278,30 @@
     display: flex; flex-wrap: wrap; gap: 12px;
   }
   .btn-primary {
-    padding: 14px 28px;
-    background: var(--pink); color: white;
+    padding: var(--space-sm) var(--space-xl);
+    background: var(--accent); color: white;
     border-radius: 40px; border: none;
     font-family: var(--ff-body);
     font-size: 13px; letter-spacing: 0.1em;
     cursor: pointer; text-decoration: none;
     display: inline-block;
-    transition: background 0.2s, transform 0.15s;
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
     white-space: nowrap;
   }
-  .btn-primary:hover { background: oklch(65% 0.09 12); transform: translateY(-1px); }
+  .btn-primary:hover { background: oklch(65% 0.09 12); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-primary:active { transform: translateY(0); box-shadow: none; }
   .btn-secondary {
-    padding: 13px 24px;
+    padding: 13px var(--space-lg);
     background: transparent; color: var(--text-mid);
     border-radius: 40px; border: 1px solid var(--border);
     font-family: var(--ff-body);
     font-size: 13px; letter-spacing: 0.08em;
     cursor: pointer; text-decoration: none;
     display: inline-block;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
     white-space: nowrap;
   }
-  .btn-secondary:hover { border-color: var(--text-mid); color: var(--text); }
+  .btn-secondary:hover { border-color: var(--text-mid); color: var(--text); background: oklch(97% 0.005 55 / 0.7); }
 
   .hero-scroll {
     position: absolute; bottom: 28px; right: 28px; z-index: 3;
@@ -284,41 +319,43 @@
   }
 
   /* ── SECTIONS ── */
-  section { padding: 80px 24px; }
+  section { padding: var(--space-2xl) var(--space-lg); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
   .section-tag {
     font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
     color: var(--pink); font-weight: 500;
     display: flex; align-items: center; gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-sm);
   }
   .section-tag::after { content: ''; flex: 1; height: 1px; background: var(--pink-light); max-width: 48px; }
   .section-title {
     font-family: var(--ff-display);
     font-size: clamp(24px, 6vw, 32px);
     font-weight: 600; line-height: 1.4;
-    letter-spacing: 0.04em; margin-bottom: 8px;
+    letter-spacing: 0.04em; margin-bottom: var(--space-sm);
   }
   .section-desc {
     font-size: 13px; color: var(--text-muted); line-height: 1.9;
-    margin-bottom: 40px; max-width: 360px;
+    margin-bottom: var(--space-xl); max-width: 360px;
   }
 
   /* ── SERVICES ── */
   #services { background: var(--bg); }
   .services-grid {
-    display: grid; gap: 20px;
+    display: grid; gap: var(--space-lg);
   }
   .service-card {
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: var(--bg-warm);
+    background: var(--surface-alt);
     border: 1px solid var(--border-soft);
-    transition: transform 0.25s, box-shadow 0.25s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     cursor: default;
   }
   .service-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px oklch(50% 0.04 15 / 0.1);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-soft);
   }
   .service-img {
     height: 200px;
@@ -336,7 +373,7 @@
     background: var(--bg / 0.8); padding: 6px 12px; border-radius: 4px;
     line-height: 1.6; letter-spacing: 0.03em;
   }
-  .service-body { padding: 24px; }
+  .service-body { padding: var(--space-lg); }
   .service-number {
     font-family: var(--ff-latin);
     font-size: 11px; letter-spacing: 0.15em;
@@ -357,12 +394,12 @@
   .tag-green { background: var(--green-light); color: var(--green); }
 
   /* ── FEATURES ── */
-  #features { background: var(--bg-warm); }
-  .features-list { display: flex; flex-direction: column; gap: 32px; }
+  #features { background: var(--surface-alt); }
+  .features-list { display: flex; flex-direction: column; gap: var(--space-xl); }
   .feature-item {
     display: grid;
     grid-template-columns: 56px 1fr;
-    gap: 20px; align-items: start;
+    gap: var(--space-lg); align-items: start;
   }
   .feature-icon {
     width: 56px; height: 56px; border-radius: 16px;
@@ -383,13 +420,18 @@
 
   /* ── TESTIMONIALS ── */
   #testimonials { background: var(--bg); }
-  .testi-grid { display: flex; flex-direction: column; gap: 20px; }
+  .testi-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
   .testi-card {
-    background: var(--bg-warm);
+    background: var(--surface-alt);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-lg);
-    padding: 28px 24px;
+    padding: var(--space-xl) var(--space-lg);
     position: relative;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .testi-card:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
   }
   .testi-quote {
     font-size: 52px; line-height: 0.8;
@@ -419,9 +461,9 @@
   .testi-stars { color: var(--pink); font-size: 11px; letter-spacing: 2px; margin-left: auto; }
 
   /* ── PRICING ── */
-  #pricing { background: var(--bg-warm); }
+  #pricing { background: var(--surface-alt); }
   .pricing-tabs {
-    display: flex; gap: 0; margin-bottom: 28px;
+    display: flex; gap: 0; margin-bottom: var(--space-xl);
     border: 1px solid var(--border); border-radius: 40px;
     padding: 3px; background: var(--bg);
     width: fit-content;
@@ -431,18 +473,18 @@
     padding: 8px 18px; border-radius: 40px;
     border: none; background: none;
     cursor: pointer; color: var(--text-muted);
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
     font-family: var(--ff-body);
   }
-  .ptab.active { background: var(--pink); color: white; }
+  .ptab.active { background: var(--accent); color: white; box-shadow: var(--shadow-sm); }
   .pricing-table { display: flex; flex-direction: column; gap: 1px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-soft); }
   .pricing-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 20px;
-    background: var(--bg);
-    transition: background 0.15s;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--surface);
+    transition: background 0.2s, padding-left 0.2s;
   }
-  .pricing-row:hover { background: var(--pink-light); }
+  .pricing-row:hover { background: var(--accent-soft); padding-left: 24px; }
   .pricing-row + .pricing-row { border-top: 1px solid var(--border-soft); }
   .pricing-row-name { font-size: 13.5px; font-weight: 400; letter-spacing: 0.02em; }
   .pricing-row-detail { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
@@ -457,13 +499,14 @@
   /* ── BOOKING ── */
   #booking { background: var(--bg); }
   .form-wrap {
-    background: var(--bg-warm);
+    background: var(--surface-alt);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-lg);
-    padding: 32px 24px;
+    padding: var(--space-2xl) var(--space-lg);
+    box-shadow: var(--shadow-sm);
   }
-  .form-grid { display: flex; flex-direction: column; gap: 20px; }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .form-group { display: flex; flex-direction: column; gap: var(--space-xs); }
   .form-label {
     font-size: 11.5px; letter-spacing: 0.08em;
     color: var(--text-mid); font-weight: 500;
@@ -471,12 +514,12 @@
   .form-input, .form-select, .form-textarea {
     font-family: var(--ff-body);
     font-size: 14px; color: var(--text);
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 16px;
+    padding: var(--space-sm) var(--space-md);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
     width: 100%;
     -webkit-appearance: none; appearance: none;
   }
@@ -497,17 +540,17 @@
   }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .form-submit {
-    width: 100%; padding: 16px;
-    background: var(--pink); color: white;
+    width: 100%; padding: var(--space-md);
+    background: var(--accent); color: white;
     border: none; border-radius: 40px;
     font-family: var(--ff-body);
     font-size: 14px; letter-spacing: 0.12em;
     cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-    margin-top: 8px;
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+    margin-top: var(--space-sm);
   }
-  .form-submit:hover { background: oklch(65% 0.09 12); transform: translateY(-1px); }
-  .form-submit:active { transform: translateY(0); }
+  .form-submit:hover { background: oklch(65% 0.09 12); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .form-submit:active { transform: translateY(0); box-shadow: none; }
 
   .booking-success {
     display: none; text-align: center; padding: 40px 20px;
@@ -522,8 +565,8 @@
   .success-text { font-size: 13px; color: var(--text-mid); line-height: 1.9; }
 
   /* ── ACCESS ── */
-  #access { background: var(--bg-warm); }
-  .access-grid { display: flex; flex-direction: column; gap: 32px; }
+  #access { background: var(--surface-alt); }
+  .access-grid { display: flex; flex-direction: column; gap: var(--space-2xl); }
   .map-placeholder {
     height: 220px; border-radius: var(--radius-lg);
     border: 1px solid var(--border-soft);
@@ -542,10 +585,10 @@
     background: var(--bg / 0.9); padding: 8px 14px; border-radius: 6px;
     line-height: 1.6;
   }
-  .access-info { display: flex; flex-direction: column; gap: 20px; }
+  .access-info { display: flex; flex-direction: column; gap: var(--space-lg); }
   .access-row {
     display: grid; grid-template-columns: 80px 1fr;
-    gap: 12px;
+    gap: var(--space-sm);
   }
   .access-label {
     font-size: 11px; letter-spacing: 0.1em;
@@ -557,30 +600,30 @@
 
   /* ── FOOTER ── */
   footer {
-    background: oklch(22% 0.015 55);
+    background: var(--text);
     color: oklch(75% 0.01 55);
-    padding: 48px 24px 36px;
+    padding: var(--space-2xl) var(--space-lg) var(--space-xl);
   }
   .footer-logo {
     font-family: var(--ff-latin);
     font-size: 24px; font-weight: 300;
     letter-spacing: 0.04em; color: white;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-sm);
   }
   .footer-logo span { color: var(--pink-mid); }
-  .footer-tagline { font-size: 12px; color: oklch(60% 0.01 55); line-height: 1.7; margin-bottom: 32px; letter-spacing: 0.04em; }
+  .footer-tagline { font-size: 12px; color: oklch(60% 0.01 55); line-height: 1.7; margin-bottom: var(--space-xl); letter-spacing: 0.04em; }
   .footer-links {
-    display: flex; flex-wrap: wrap; gap: 16px 28px;
-    margin-bottom: 36px;
+    display: flex; flex-wrap: wrap; gap: var(--space-md) 28px;
+    margin-bottom: var(--space-xl);
   }
-  .footer-links a { font-size: 12px; color: oklch(60% 0.01 55); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--pink-mid); }
-  .footer-divider { height: 1px; background: oklch(35% 0.01 55); margin-bottom: 24px; }
-  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .footer-links a { font-size: 12px; color: oklch(60% 0.01 55); text-decoration: none; letter-spacing: 0.05em; transition: color 0.25s, opacity 0.25s; }
+  .footer-links a:hover { color: var(--pink-mid); opacity: 0.9; }
+  .footer-divider { height: 1px; background: oklch(35% 0.01 55); margin-bottom: var(--space-lg); }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); }
   .footer-copy { font-size: 11px; color: oklch(45% 0.01 55); letter-spacing: 0.04em; }
-  .footer-sns { display: flex; gap: 16px; }
-  .footer-sns a { font-size: 11px; color: oklch(55% 0.01 55); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
-  .footer-sns a:hover { color: var(--pink-mid); }
+  .footer-sns { display: flex; gap: var(--space-md); }
+  .footer-sns a { font-size: 11px; color: oklch(55% 0.01 55); text-decoration: none; letter-spacing: 0.06em; transition: color 0.25s, transform 0.2s; display: inline-block; }
+  .footer-sns a:hover { color: var(--pink-mid); transform: translateY(-1px); }
 
   /* ── REVEAL ANIMATION ── */
   .reveal {
@@ -592,6 +635,27 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
   .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── SUBTLE PULSE animation for CTA ── */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 oklch(72% 0.09 12 / 0.4); }
+    70% { box-shadow: 0 0 0 8px oklch(72% 0.09 12 / 0); }
+    100% { box-shadow: 0 0 0 0 oklch(72% 0.09 12 / 0); }
+  }
+
+  /* ── FLOAT animation for hero blobs ── */
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-12px) scale(1.02); }
+  }
+  .hero-blob-1 { animation: float-gentle 8s ease-in-out infinite; }
+  .hero-blob-2 { animation: float-gentle 10s ease-in-out infinite reverse; }
+
+  /* ── SHIMMER for service images ── */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
 
   /* ── TWEAKS PANEL ── */
   #tweaks-panel {
@@ -626,58 +690,116 @@
   .tweak-swatch.active { border-color: var(--text); }
   .tweak-swatches { display: flex; gap: 6px; align-items: center; }
 
-  /* ── RESPONSIVE desktop ── */
-  @media (min-width: 768px) {
-    nav { padding: 24px 48px; }
-    .nav-hamburger { display: none; }
-    .nav-links { display: flex; }
-
-    section { padding: 100px 48px; }
-    .hero-inner { padding: 0 48px 80px; max-width: 600px; }
-
-    .services-grid { grid-template-columns: repeat(3, 1fr); }
-    .features-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-    .feature-item { grid-template-columns: 1fr; }
-    .feature-icon { margin-bottom: 4px; }
-
-    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-
-    .access-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
-
-    .form-grid .form-row { grid-template-columns: 1fr 1fr; }
+  /* ── RESPONSIVE small mobile ── */
+  @media (max-width: 374px) {
+    section { padding: var(--space-xl) var(--space-md); }
+    .hero-inner { padding: 0 var(--space-md) var(--space-xl); }
+    .hero-h1 { font-size: 32px; }
+    .form-wrap { padding: var(--space-xl) var(--space-md); }
+    .pricing-tabs { flex-direction: column; border-radius: var(--radius); width: 100%; }
+    .ptab { border-radius: var(--radius); text-align: center; }
   }
 
+  /* ── RESPONSIVE mobile ── */
   @media (max-width: 767px) {
     .nav-links, .nav-cta { display: none; }
     .nav-hamburger { display: flex; }
     .hero-h1 { font-size: 40px; }
+    .testi-card { padding: var(--space-lg); }
+  }
+
+  /* ── RESPONSIVE tablet ── */
+  @media (min-width: 540px) and (max-width: 767px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .features-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
+    .feature-item { grid-template-columns: 56px 1fr; }
+  }
+
+  /* ── RESPONSIVE desktop ── */
+  @media (min-width: 768px) {
+    nav { padding: var(--space-lg) var(--space-2xl); }
+    .nav-hamburger { display: none; }
+    .nav-links { display: flex; }
+
+    section { padding: var(--space-3xl) var(--space-2xl); }
+    .hero-inner { padding: 0 var(--space-2xl) var(--space-2xl); max-width: 600px; }
+
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .features-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2xl); }
+    .feature-item { grid-template-columns: 1fr; }
+    .feature-icon { margin-bottom: var(--space-xs); }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+    .access-grid { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); }
+
+    .form-grid .form-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── RESPONSIVE large desktop ── */
+  @media (min-width: 1200px) {
+    section { padding: var(--space-3xl) calc(var(--space-3xl) * 1.5); }
+    .hero-inner { max-width: 700px; }
+    .services-grid { gap: var(--space-xl); }
+    .testi-grid { gap: var(--space-xl); }
   }
 
   /* ── SCROLL HIGHLIGHT on pricing ── */
   .pricing-pane { display: none; }
   .pricing-pane.active { display: block; }
 
+  /* ── SKIP LINK (accessibility) ── */
+  .skip-link {
+    position: absolute; top: -100%; left: var(--space-md);
+    background: var(--accent); color: white;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius); font-size: 13px;
+    text-decoration: none; z-index: 9999;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: var(--space-md); }
+
+  /* ── FOCUS VISIBLE (accessibility) ── */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">hana<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#services">メニュー</a></li>
-    <li><a href="#features">強み</a></li>
-    <li><a href="#pricing">料金</a></li>
-    <li><a href="#access">アクセス</a></li>
+<a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+<!-- HEADER / NAV -->
+<header>
+<nav id="navbar" role="navigation" aria-label="メインナビゲーション">
+  <a href="#" class="nav-logo" aria-label="hana. hair salon トップへ">hana<span>.</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#services" aria-label="メニューセクションへ">メニュー</a></li>
+    <li><a href="#features" aria-label="こだわりセクションへ">強み</a></li>
+    <li><a href="#pricing" aria-label="料金表セクションへ">料金</a></li>
+    <li><a href="#access" aria-label="アクセスセクションへ">アクセス</a></li>
   </ul>
-  <a href="#booking" class="nav-cta">ご予約</a>
-  <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+  <a href="#booking" class="nav-cta" aria-label="ご予約フォームへ">ご予約</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="モバイルメニューを開く" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="モバイルメニュー" aria-modal="true">
   <a href="#services" class="mm-link">メニュー</a>
   <a href="#features" class="mm-link">こだわり</a>
   <a href="#testimonials" class="mm-link">お客様の声</a>
@@ -685,14 +807,17 @@
   <a href="#access" class="mm-link">アクセス</a>
   <a href="#booking" class="mm-cta">ご予約はこちら</a>
 </div>
+</header>
+
+<main id="main-content">
 
 <!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
-  <div class="hero-img">
-    <div class="img-placeholder">
+<section id="hero" aria-label="ヒーローセクション">
+  <div class="hero-bg" role="presentation"></div>
+  <div class="hero-blob hero-blob-1" role="presentation"></div>
+  <div class="hero-blob hero-blob-2" role="presentation"></div>
+  <div class="hero-img" role="img" aria-label="hana.ヘアサロン 自然光の中のナチュラルヘアスタイル写真">
+    <div class="img-placeholder" aria-hidden="true">
       <div class="img-placeholder-label">photo: 日本人女性モデル<br>自然光・カフェ風内装<br>ナチュラル系ヘアスタイル</div>
     </div>
   </div>
@@ -701,25 +826,26 @@
     <h1 class="hero-h1">髪も、心も、<br><em>やわらかく。</em></h1>
     <p class="hero-sub">ダメージレスカラーと低刺激トリートメントで、あなた本来の美しさを引き出す。東京・自由が丘のナチュラルサロン。</p>
     <div class="hero-actions">
-      <a href="#booking" class="btn-primary">予約する</a>
-      <a href="#services" class="btn-secondary">メニューを見る</a>
+      <a href="#booking" class="btn-primary" aria-label="ご予約フォームへスクロール">予約する</a>
+      <a href="#services" class="btn-secondary" aria-label="メニュー一覧へスクロール">メニューを見る</a>
     </div>
   </div>
-  <div class="hero-scroll">
+  <div class="hero-scroll" aria-hidden="true">
     <span>scroll</span>
     <div class="hero-scroll-line"></div>
   </div>
 </section>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" aria-labelledby="services-title">
   <p class="section-tag reveal">Services</p>
-  <h2 class="section-title reveal reveal-delay-1">メニュー</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="services-title">メニュー</h2>
   <p class="section-desc reveal reveal-delay-2">あなたの髪質・ライフスタイルに合わせた、オーダーメイドの施術をご提供します。</p>
-  <div class="services-grid">
-    <div class="service-card reveal reveal-delay-1">
-      <div class="service-img">
-        <div class="service-img-label">photo: カットシーン<br>自然光・サロン内装</div>
+  <div class="services-grid" role="list">
+    <article class="service-card reveal reveal-delay-1" role="listitem" aria-label="カットメニュー">
+      <div class="service-img" role="img" aria-label="カットシーン - 自然光とサロン内装">
+        <img src="" alt="カットシーン - 自然光とサロン内装" width="1" height="1" style="position:absolute;opacity:0;" aria-hidden="true">
+        <div class="service-img-label" aria-hidden="true">photo: カットシーン<br>自然光・サロン内装</div>
       </div>
       <div class="service-body">
         <p class="service-number">01 — Cut</p>
@@ -727,10 +853,11 @@
         <p class="service-desc">骨格・髪質・生え癖を丁寧に診断。あなたの毎日をラクにするカットを。</p>
         <span class="service-tag tag-green">骨格診断付き</span>
       </div>
-    </div>
-    <div class="service-card reveal reveal-delay-2">
-      <div class="service-img">
-        <div class="service-img-label">photo: カラーリング<br>外国人風・グラデーション</div>
+    </article>
+    <article class="service-card reveal reveal-delay-2" role="listitem" aria-label="カラーメニュー">
+      <div class="service-img" role="img" aria-label="カラーリング - 外国人風グラデーション">
+        <img src="" alt="カラーリング - 外国人風グラデーション" width="1" height="1" style="position:absolute;opacity:0;" aria-hidden="true">
+        <div class="service-img-label" aria-hidden="true">photo: カラーリング<br>外国人風・グラデーション</div>
       </div>
       <div class="service-body">
         <p class="service-number">02 — Color</p>
@@ -738,10 +865,11 @@
         <p class="service-desc">ダメージレス処方で叶える、透明感あふれる外国人風カラー。ケアブリーチ対応。</p>
         <span class="service-tag tag-pink">ダメージレス</span>
       </div>
-    </div>
-    <div class="service-card reveal reveal-delay-3">
-      <div class="service-img">
-        <div class="service-img-label">photo: トリートメント<br>艶・ツヤ感・仕上がり</div>
+    </article>
+    <article class="service-card reveal reveal-delay-3" role="listitem" aria-label="トリートメントメニュー">
+      <div class="service-img" role="img" aria-label="トリートメント - 艶とツヤ感の仕上がり">
+        <img src="" alt="トリートメント - 艶とツヤ感の仕上がり" width="1" height="1" style="position:absolute;opacity:0;" aria-hidden="true">
+        <div class="service-img-label" aria-hidden="true">photo: トリートメント<br>艶・ツヤ感・仕上がり</div>
       </div>
       <div class="service-body">
         <p class="service-number">03 — Treatment</p>
@@ -749,19 +877,19 @@
         <p class="service-desc">低刺激・高浸透処方で、内側からうるおう髪へ。サロン専売品を厳選使用。</p>
         <span class="service-tag tag-green">低刺激処方</span>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <!-- FEATURES -->
-<section id="features">
+<section id="features" aria-labelledby="features-title">
   <p class="section-tag reveal">Why hana.</p>
-  <h2 class="section-title reveal reveal-delay-1">hana.が<br>選ばれる3つの理由</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="features-title">hana.が<br>選ばれる3つの理由</h2>
   <p class="section-desc reveal reveal-delay-2">髪と頭皮の健康を第一に考えた、こだわりのサービス。</p>
-  <div class="features-list">
-    <div class="feature-item reveal reveal-delay-1">
-      <div class="feature-icon fi-pink">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--pink)">
+  <div class="features-list" role="list">
+    <article class="feature-item reveal reveal-delay-1" role="listitem" aria-label="ダメージレスカラー技術の特徴">
+      <div class="feature-icon fi-pink" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--pink)" aria-hidden="true">
           <path d="M12 3c-1.2 5.4-5 7-5 11a5 5 0 0010 0c0-4-3.8-5.6-5-11z"/>
           <path d="M9 17.5c.7.3 1.3.5 2 .5s1.3-.2 2-.5"/>
         </svg>
@@ -770,10 +898,10 @@
         <h3 class="feature-name">ダメージレス<br>カラー技術</h3>
         <p class="feature-text">独自の低ダメージ処方と施術技術で、繰り返しカラーしても傷みにくい。毛先までツヤのある仕上がりを実現します。</p>
       </div>
-    </div>
-    <div class="feature-item reveal reveal-delay-2">
-      <div class="feature-icon fi-green">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--green)">
+    </article>
+    <article class="feature-item reveal reveal-delay-2" role="listitem" aria-label="外国人風カラーの特徴">
+      <div class="feature-icon fi-green" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--green)" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
           <path d="M8 12s1 3 4 3 4-3 4-3"/>
           <path d="M9 9h.01M15 9h.01"/>
@@ -783,10 +911,10 @@
         <h3 class="feature-name">外国人風カラーの<br>スペシャリスト</h3>
         <p class="feature-text">韓国・北欧インスパイアのトレンドカラーに精通。あなたの肌トーンに合わせた絶妙なカラーをご提案します。</p>
       </div>
-    </div>
-    <div class="feature-item reveal reveal-delay-3">
-      <div class="feature-icon fi-warm">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="oklch(55% 0.09 70)">
+    </article>
+    <article class="feature-item reveal reveal-delay-3" role="listitem" aria-label="頭皮低刺激トリートメントの特徴">
+      <div class="feature-icon fi-warm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="oklch(55% 0.09 70)" aria-hidden="true">
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
       </div>
@@ -794,67 +922,67 @@
         <h3 class="feature-name">頭皮・低刺激<br>トリートメント</h3>
         <p class="feature-text">敏感な頭皮や傷んだ髪にも対応した低刺激ケア。施術後もやわらかくしなやかな手触りが続きます。</p>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section id="testimonials">
+<section id="testimonials" aria-labelledby="testimonials-title">
   <p class="section-tag reveal">Reviews</p>
-  <h2 class="section-title reveal reveal-delay-1">お客様の声</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="testimonials-title">お客様の声</h2>
   <p class="section-desc reveal reveal-delay-2">実際にご来店されたお客様からのご感想です。</p>
-  <div class="testi-grid">
-    <div class="testi-card reveal reveal-delay-1">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">ブリーチを何度もしていたのに、こんなに傷みを感じなかったのは初めて。カウンセリングも丁寧で、理想通りのベージュカラーになりました。</p>
-      <div class="testi-footer">
-        <div class="testi-avatar">photo</div>
+  <div class="testi-grid" role="list">
+    <article class="testi-card reveal reveal-delay-1" role="listitem" aria-label="K.Mさんのレビュー">
+      <div class="testi-quote" aria-hidden="true">"</div>
+      <blockquote class="testi-text">ブリーチを何度もしていたのに、こんなに傷みを感じなかったのは初めて。カウンセリングも丁寧で、理想通りのベージュカラーになりました。</blockquote>
+      <footer class="testi-footer">
+        <div class="testi-avatar" role="img" aria-label="K.Mさんのプロフィール写真">photo</div>
         <div>
           <p class="testi-name">K.M さん</p>
           <p class="testi-meta">26歳 / カラー+トリートメント</p>
         </div>
-        <span class="testi-stars">★★★★★</span>
-      </div>
-    </div>
-    <div class="testi-card reveal reveal-delay-2">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">韓国っぽい前髪にしたくて来店。スタイリストさんが顔型を見ながら一緒に決めてくれて、毎朝セットが楽しくなりました！</p>
-      <div class="testi-footer">
-        <div class="testi-avatar">photo</div>
+        <span class="testi-stars" aria-label="5つ星レビュー">★★★★★</span>
+      </footer>
+    </article>
+    <article class="testi-card reveal reveal-delay-2" role="listitem" aria-label="Y.Tさんのレビュー">
+      <div class="testi-quote" aria-hidden="true">"</div>
+      <blockquote class="testi-text">韓国っぽい前髪にしたくて来店。スタイリストさんが顔型を見ながら一緒に決めてくれて、毎朝セットが楽しくなりました！</blockquote>
+      <footer class="testi-footer">
+        <div class="testi-avatar" role="img" aria-label="Y.Tさんのプロフィール写真">photo</div>
         <div>
           <p class="testi-name">Y.T さん</p>
           <p class="testi-meta">22歳 / カット+スタイリング</p>
         </div>
-        <span class="testi-stars">★★★★★</span>
-      </div>
-    </div>
-    <div class="testi-card reveal reveal-delay-3">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">自由が丘の雰囲気にぴったりの落ち着いたサロン。頭皮が敏感なのですが、施術中も全く刺激を感じず、翌日も頭皮が荒れませんでした。</p>
-      <div class="testi-footer">
-        <div class="testi-avatar">photo</div>
+        <span class="testi-stars" aria-label="5つ星レビュー">★★★★★</span>
+      </footer>
+    </article>
+    <article class="testi-card reveal reveal-delay-3" role="listitem" aria-label="R.Sさんのレビュー">
+      <div class="testi-quote" aria-hidden="true">"</div>
+      <blockquote class="testi-text">自由が丘の雰囲気にぴったりの落ち着いたサロン。頭皮が敏感なのですが、施術中も全く刺激を感じず、翌日も頭皮が荒れませんでした。</blockquote>
+      <footer class="testi-footer">
+        <div class="testi-avatar" role="img" aria-label="R.Sさんのプロフィール写真">photo</div>
         <div>
           <p class="testi-name">R.S さん</p>
           <p class="testi-meta">31歳 / 頭皮ケア+トリートメント</p>
         </div>
-        <span class="testi-stars">★★★★★</span>
-      </div>
-    </div>
+        <span class="testi-stars" aria-label="5つ星レビュー">★★★★★</span>
+      </footer>
+    </article>
   </div>
 </section>
 
 <!-- PRICING -->
-<section id="pricing">
+<section id="pricing" aria-labelledby="pricing-title">
   <p class="section-tag reveal">Price</p>
-  <h2 class="section-title reveal reveal-delay-1">料金表</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="pricing-title">料金表</h2>
   <p class="section-desc reveal reveal-delay-2">全て税込み表示です。カウンセリングにより変動する場合があります。</p>
   <div class="reveal reveal-delay-2">
-    <div class="pricing-tabs">
-      <button class="ptab active" data-tab="cut">カット</button>
-      <button class="ptab" data-tab="color">カラー</button>
-      <button class="ptab" data-tab="treatment">トリートメント</button>
+    <div class="pricing-tabs" role="tablist" aria-label="料金カテゴリー">
+      <button class="ptab active" data-tab="cut" role="tab" aria-selected="true" aria-controls="pane-cut">カット</button>
+      <button class="ptab" data-tab="color" role="tab" aria-selected="false" aria-controls="pane-color">カラー</button>
+      <button class="ptab" data-tab="treatment" role="tab" aria-selected="false" aria-controls="pane-treatment">トリートメント</button>
     </div>
-    <div class="pricing-pane active" id="pane-cut">
+    <div class="pricing-pane active" id="pane-cut" role="tabpanel" aria-labelledby="tab-cut">
       <div class="pricing-table">
         <div class="pricing-row">
           <div><div class="pricing-row-name">カット</div><div class="pricing-row-detail">シャンプー・ブロー込み</div></div>
@@ -874,7 +1002,7 @@
         </div>
       </div>
     </div>
-    <div class="pricing-pane" id="pane-color">
+    <div class="pricing-pane" id="pane-color" role="tabpanel" aria-labelledby="tab-color">
       <div class="pricing-table">
         <div class="pricing-row">
           <div><div class="pricing-row-name">リタッチカラー</div><div class="pricing-row-detail">根元3cm以内</div></div>
@@ -894,7 +1022,7 @@
         </div>
       </div>
     </div>
-    <div class="pricing-pane" id="pane-treatment">
+    <div class="pricing-pane" id="pane-treatment" role="tabpanel" aria-labelledby="tab-treatment">
       <div class="pricing-table">
         <div class="pricing-row">
           <div><div class="pricing-row-name">ベーシックトリートメント</div><div class="pricing-row-detail">毎日のケアとして</div></div>
@@ -919,35 +1047,35 @@
 </section>
 
 <!-- BOOKING -->
-<section id="booking">
+<section id="booking" aria-labelledby="booking-title">
   <p class="section-tag reveal">Reservation</p>
-  <h2 class="section-title reveal reveal-delay-1">ご予約</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="booking-title">ご予約</h2>
   <p class="section-desc reveal reveal-delay-2">ご予約はフォームまたはお電話にて承っております。</p>
   <div class="form-wrap reveal reveal-delay-2">
     <div id="bookingForm">
-      <div class="form-grid">
+      <form class="form-grid" novalidate aria-label="予約フォーム">
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">お名前 <span style="color:var(--pink)">*</span></label>
-            <input class="form-input" type="text" placeholder="山田 花子" id="fname">
+            <label class="form-label" for="fname">お名前 <span style="color:var(--pink)" aria-label="必須">*</span></label>
+            <input class="form-input" type="text" placeholder="山田 花子" id="fname" name="name" autocomplete="name" aria-required="true">
           </div>
           <div class="form-group">
-            <label class="form-label">フリガナ</label>
-            <input class="form-input" type="text" placeholder="ヤマダ ハナコ">
+            <label class="form-label" for="ffurigana">フリガナ</label>
+            <input class="form-input" type="text" placeholder="ヤマダ ハナコ" id="ffurigana" name="furigana">
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">電話番号 <span style="color:var(--pink)">*</span></label>
-          <input class="form-input" type="tel" placeholder="090-0000-0000" id="fphone">
+          <label class="form-label" for="fphone">電話番号 <span style="color:var(--pink)" aria-label="必須">*</span></label>
+          <input class="form-input" type="tel" placeholder="090-0000-0000" id="fphone" name="phone" autocomplete="tel" aria-required="true">
         </div>
         <div class="form-group">
-          <label class="form-label">メールアドレス</label>
-          <input class="form-input" type="email" placeholder="example@email.com">
+          <label class="form-label" for="femail">メールアドレス</label>
+          <input class="form-input" type="email" placeholder="example@email.com" id="femail" name="email" autocomplete="email">
         </div>
         <div class="form-group">
-          <label class="form-label">ご希望メニュー <span style="color:var(--pink)">*</span></label>
+          <label class="form-label" for="fmenu">ご希望メニュー <span style="color:var(--pink)" aria-label="必須">*</span></label>
           <div class="form-select-wrap">
-            <select class="form-select" id="fmenu">
+            <select class="form-select" id="fmenu" name="menu" aria-required="true">
               <option value="" disabled selected>選択してください</option>
               <option>カット</option>
               <option>カラー</option>
@@ -962,13 +1090,13 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">ご希望日</label>
-            <input class="form-input" type="date" id="fdate">
+            <label class="form-label" for="fdate">ご希望日</label>
+            <input class="form-input" type="date" id="fdate" name="date">
           </div>
           <div class="form-group">
-            <label class="form-label">ご希望時間</label>
+            <label class="form-label" for="ftime">ご希望時間</label>
             <div class="form-select-wrap">
-              <select class="form-select">
+              <select class="form-select" id="ftime" name="time">
                 <option value="" disabled selected>時間帯</option>
                 <option>10:00</option>
                 <option>11:00</option>
@@ -984,11 +1112,12 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">ご要望・ご相談</label>
-          <textarea class="form-textarea" placeholder="お悩みやご希望のスタイルなど、お気軽にどうぞ。"></textarea>
+          <label class="form-label" for="fnotes">ご要望・ご相談</label>
+          <textarea class="form-textarea" placeholder="お悩みやご希望のスタイルなど、お気軽にどうぞ。" id="fnotes" name="notes" aria-describedby="notes-hint"></textarea>
+          <span id="notes-hint" style="font-size:11px;color:var(--text-muted);">任意記入欄です</span>
         </div>
-        <button class="form-submit" id="submitBtn">予約リクエストを送る</button>
-      </div>
+        <button class="form-submit" id="submitBtn" type="button" aria-label="予約リクエストを送信する">予約リクエストを送る</button>
+      </form>
     </div>
     <div class="booking-success" id="bookingSuccess">
       <div class="success-icon">
@@ -1003,14 +1132,14 @@
 </section>
 
 <!-- ACCESS -->
-<section id="access">
+<section id="access" aria-labelledby="access-title">
   <p class="section-tag reveal">Access</p>
-  <h2 class="section-title reveal reveal-delay-1">アクセス</h2>
+  <h2 class="section-title reveal reveal-delay-1" id="access-title">アクセス</h2>
   <div class="access-grid">
-    <div class="map-placeholder reveal reveal-delay-1">
-      <div class="map-placeholder-label">map: 自由が丘周辺<br>Google Maps 埋め込み</div>
+    <div class="map-placeholder reveal reveal-delay-1" role="img" aria-label="自由が丘周辺の地図 - Google Maps埋め込み予定">
+      <div class="map-placeholder-label" aria-hidden="true">map: 自由が丘周辺<br>Google Maps 埋め込み</div>
     </div>
-    <div class="access-info reveal reveal-delay-2">
+    <address class="access-info reveal reveal-delay-2">
       <div class="access-row">
         <p class="access-label">住所</p>
         <p class="access-value">東京都目黒区自由が丘2-XX-XX<br><small>〒152-0035</small></p>
@@ -1021,7 +1150,7 @@
       </div>
       <div class="access-row">
         <p class="access-label">営業時間</p>
-        <p class="access-value">平日 10:00 〜 20:00<br>土日祝 9:00 〜 19:00</p>
+        <p class="access-value"><time>平日 10:00 〜 20:00</time><br><time>土日祝 9:00 〜 19:00</time></p>
       </div>
       <div class="access-row">
         <p class="access-label">定休日</p>
@@ -1029,32 +1158,34 @@
       </div>
       <div class="access-row">
         <p class="access-label">電話</p>
-        <p class="access-value"><a href="tel:0312345678" style="color:var(--pink);text-decoration:none;">03-1234-5678</a></p>
+        <p class="access-value"><a href="tel:0312345678" style="color:var(--accent);text-decoration:none;" aria-label="電話番号 03-1234-5678">03-1234-5678</a></p>
       </div>
-    </div>
+    </address>
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
-<footer>
-  <div class="footer-logo">hana<span>.</span></div>
+<footer role="contentinfo" aria-label="サイトフッター">
+  <div class="footer-logo" aria-label="hana. hair salon">hana<span>.</span></div>
   <p class="footer-tagline">髪も、心も、やわらかく。<br>東京・自由が丘のナチュラルヘアサロン</p>
-  <div class="footer-links">
+  <nav class="footer-links" aria-label="フッターナビゲーション">
     <a href="#services">メニュー</a>
     <a href="#features">こだわり</a>
     <a href="#testimonials">お客様の声</a>
     <a href="#pricing">料金表</a>
     <a href="#booking">ご予約</a>
     <a href="#access">アクセス</a>
-  </div>
-  <div class="footer-divider"></div>
+  </nav>
+  <div class="footer-divider" role="separator"></div>
   <div class="footer-bottom">
     <p class="footer-copy">© 2026 hana. hair salon. All rights reserved.</p>
-    <div class="footer-sns">
-      <a href="#">Instagram</a>
-      <a href="#">LINE</a>
-      <a href="#">HotPepper</a>
-    </div>
+    <nav class="footer-sns" aria-label="ソーシャルメディアリンク">
+      <a href="#" aria-label="hana.のInstagramページ">Instagram</a>
+      <a href="#" aria-label="hana.のLINE公式アカウント">LINE</a>
+      <a href="#" aria-label="hana.のHotPepperページ">HotPepper</a>
+    </nav>
   </div>
 </footer>
 
