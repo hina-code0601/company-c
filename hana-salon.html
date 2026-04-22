@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hana. hair salon — 自由が丘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:          oklch(98.5% 0.008 55);
+    --bg-warm:     oklch(96.5% 0.014 50);
+    --bg-section:  oklch(97.5% 0.01 60);
+    --pink:        oklch(72% 0.09 12);
+    --pink-light:  oklch(94% 0.03 12);
+    --pink-mid:    oklch(87% 0.055 12);
+    --green:       oklch(58% 0.09 148);
+    --green-light: oklch(94% 0.03 148);
+    --text:        oklch(22% 0.015 55);
+    --text-mid:    oklch(42% 0.018 55);
+    --text-muted:  oklch(62% 0.015 55);
+    --border:      oklch(90% 0.018 50);
+    --border-soft: oklch(94% 0.012 50);
+    --ff-display:  'Shippori Mincho', serif;
+    --ff-latin:    'Cormorant Garamond', serif;
+    --ff-body:     'Noto Sans JP', sans-serif;
+    --radius:      12px;
+    --radius-lg:   20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: oklch(98.5% 0.008 55 / 0.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border-soft);
+  }
+  .nav-logo {
+    font-family: var(--ff-latin);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  .nav-links {
+    display: flex; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.08em;
+    color: var(--text-mid); text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-cta {
+    font-size: 12px; letter-spacing: 0.1em;
+    padding: 9px 18px;
+    border: 1px solid var(--pink);
+    border-radius: 40px;
+    color: var(--pink);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--ff-body);
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--pink); color: white; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--text); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 99;
+    background: oklch(98.5% 0.008 55 / 0.97);
+    backdrop-filter: blur(16px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 36px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--ff-display);
+    font-size: 24px; font-weight: 500;
+    color: var(--text); text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--pink); }
+  .mobile-menu .mm-cta {
+    font-family: var(--ff-body);
+    font-size: 14px;
+    padding: 14px 36px;
+    background: var(--pink);
+    color: white; border-radius: 40px;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 24px 60px;
+    position: relative; z-index: 2;
+    min-height: 100svh;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(
+      160deg,
+      oklch(96% 0.025 15) 0%,
+      oklch(97% 0.018 50) 40%,
+      oklch(95% 0.02 148) 100%
+    );
+  }
+  /* Soft blob shapes */
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.45; pointer-events: none;
+  }
+  .hero-blob-1 {
+    width: 380px; height: 380px;
+    background: var(--pink-mid);
+    top: -60px; right: -80px;
+  }
+  .hero-blob-2 {
+    width: 280px; height: 280px;
+    background: oklch(80% 0.07 148);
+    bottom: 80px; left: -60px;
+    opacity: 0.3;
+  }
+
+  /* Image placeholder */
+  .hero-img {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .img-placeholder {
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      oklch(94% 0.02 15) 0px,
+      oklch(94% 0.02 15) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 140px;
+  }
+  .img-placeholder-label {
+    font-family: monospace; font-size: 10px;
+    color: var(--pink); letter-spacing: 0.05em;
+    text-align: center; line-height: 1.6;
+    background: oklch(99% 0.005 50 / 0.85);
+    padding: 8px 14px; border-radius: 6px;
+  }
+
+  /* Gradient overlay */
+  .hero-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      oklch(97% 0.01 55 / 0) 0%,
+      oklch(97% 0.01 55 / 0.1) 30%,
+      oklch(97% 0.01 55 / 0.65) 70%,
+      oklch(97% 0.01 55 / 0.92) 100%
+    );
+  }
+
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.18em;
+    color: var(--green); text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--green);
+  }
+  .hero-h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(38px, 11vw, 56px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--pink);
+  }
+  .hero-sub {
+    font-size: 13px; color: var(--text-mid);
+    line-height: 1.9; margin-bottom: 36px;
+    max-width: 320px;
+    letter-spacing: 0.02em;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .btn-primary {
+    padding: 14px 28px;
+    background: var(--pink); color: white;
+    border-radius: 40px; border: none;
+    font-family: var(--ff-body);
+    font-size: 13px; letter-spacing: 0.1em;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: oklch(65% 0.09 12); transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 13px 24px;
+    background: transparent; color: var(--text-mid);
+    border-radius: 40px; border: 1px solid var(--border);
+    font-family: var(--ff-body);
+    font-size: 13px; letter-spacing: 0.08em;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover { border-color: var(--text-mid); color: var(--text); }
+
+  .hero-scroll {
+    position: absolute; bottom: 28px; right: 28px; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 0.15em; color: var(--text-muted);
+  }
+  .hero-scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.4; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 24px; }
+  .section-tag {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-tag::after { content: ''; flex: 1; height: 1px; background: var(--pink-light); max-width: 48px; }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 600; line-height: 1.4;
+    letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 13px; color: var(--text-muted); line-height: 1.9;
+    margin-bottom: 40px; max-width: 360px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg); }
+  .services-grid {
+    display: grid; gap: 20px;
+  }
+  .service-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-warm);
+    border: 1px solid var(--border-soft);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px oklch(50% 0.04 15 / 0.1);
+  }
+  .service-img {
+    height: 200px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--bg-section) 0px, var(--bg-section) 1px,
+      transparent 1px, transparent 12px
+    );
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .service-img-label {
+    font-family: monospace; font-size: 9.5px;
+    color: var(--text-muted); text-align: center;
+    background: var(--bg / 0.8); padding: 6px 12px; border-radius: 4px;
+    line-height: 1.6; letter-spacing: 0.03em;
+  }
+  .service-body { padding: 24px; }
+  .service-number {
+    font-family: var(--ff-latin);
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--pink); margin-bottom: 6px;
+  }
+  .service-name {
+    font-family: var(--ff-display);
+    font-size: 20px; font-weight: 600; letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .service-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.85; }
+  .service-tag {
+    display: inline-block; margin-top: 14px;
+    font-size: 11px; padding: 4px 12px;
+    border-radius: 20px; letter-spacing: 0.06em;
+  }
+  .tag-pink { background: var(--pink-light); color: var(--pink); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+
+  /* ── FEATURES ── */
+  #features { background: var(--bg-warm); }
+  .features-list { display: flex; flex-direction: column; gap: 32px; }
+  .feature-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px; align-items: start;
+  }
+  .feature-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .fi-pink { background: var(--pink-light); }
+  .fi-green { background: var(--green-light); }
+  .fi-warm { background: oklch(94% 0.03 70); }
+  .feature-icon svg { width: 24px; height: 24px; }
+  .feature-name {
+    font-family: var(--ff-display);
+    font-size: 17px; font-weight: 600;
+    letter-spacing: 0.04em; margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .feature-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.85; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--bg); }
+  .testi-grid { display: flex; flex-direction: column; gap: 20px; }
+  .testi-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 52px; line-height: 0.8;
+    color: var(--pink-light);
+    font-family: var(--ff-latin);
+    position: absolute; top: 18px; left: 22px;
+    pointer-events: none;
+  }
+  .testi-text {
+    font-size: 13px; line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    margin-top: 20px;
+    padding-top: 4px;
+  }
+  .testi-footer { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: repeating-linear-gradient(-45deg, var(--pink-light) 0px, var(--pink-light) 1px, transparent 1px, transparent 7px);
+    flex-shrink: 0;
+    border: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--pink); font-family: monospace;
+  }
+  .testi-name { font-weight: 500; font-size: 13px; letter-spacing: 0.03em; }
+  .testi-meta { font-size: 11px; color: var(--text-muted); }
+  .testi-stars { color: var(--pink); font-size: 11px; letter-spacing: 2px; margin-left: auto; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--bg-warm); }
+  .pricing-tabs {
+    display: flex; gap: 0; margin-bottom: 28px;
+    border: 1px solid var(--border); border-radius: 40px;
+    padding: 3px; background: var(--bg);
+    width: fit-content;
+  }
+  .ptab {
+    font-size: 12px; letter-spacing: 0.06em;
+    padding: 8px 18px; border-radius: 40px;
+    border: none; background: none;
+    cursor: pointer; color: var(--text-muted);
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--ff-body);
+  }
+  .ptab.active { background: var(--pink); color: white; }
+  .pricing-table { display: flex; flex-direction: column; gap: 1px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-soft); }
+  .pricing-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px;
+    background: var(--bg);
+    transition: background 0.15s;
+  }
+  .pricing-row:hover { background: var(--pink-light); }
+  .pricing-row + .pricing-row { border-top: 1px solid var(--border-soft); }
+  .pricing-row-name { font-size: 13.5px; font-weight: 400; letter-spacing: 0.02em; }
+  .pricing-row-detail { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .pricing-price {
+    font-family: var(--ff-latin);
+    font-size: 20px; font-weight: 400;
+    color: var(--pink); letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .pricing-price small { font-size: 11px; color: var(--text-muted); font-family: var(--ff-body); }
+  .pricing-note { font-size: 11px; color: var(--text-muted); margin-top: 14px; line-height: 1.7; }
+
+  /* ── BOOKING ── */
+  #booking { background: var(--bg); }
+  .form-wrap {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+  }
+  .form-grid { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-size: 11.5px; letter-spacing: 0.08em;
+    color: var(--text-mid); font-weight: 500;
+  }
+  .form-input, .form-select, .form-textarea {
+    font-family: var(--ff-body);
+    font-size: 14px; color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px oklch(72% 0.09 12 / 0.12);
+  }
+  .form-textarea { min-height: 100px; resize: vertical; line-height: 1.7; }
+  .form-select-wrap { position: relative; }
+  .form-select-wrap::after {
+    content: ''; position: absolute;
+    right: 14px; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px;
+    border-right: 1.5px solid var(--text-muted);
+    border-bottom: 1.5px solid var(--text-muted);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--pink); color: white;
+    border: none; border-radius: 40px;
+    font-family: var(--ff-body);
+    font-size: 14px; letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: oklch(65% 0.09 12); transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+
+  .booking-success {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .booking-success.show { display: block; }
+  .success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--green-light); margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success-title { font-family: var(--ff-display); font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .success-text { font-size: 13px; color: var(--text-mid); line-height: 1.9; }
+
+  /* ── ACCESS ── */
+  #access { background: var(--bg-warm); }
+  .access-grid { display: flex; flex-direction: column; gap: 32px; }
+  .map-placeholder {
+    height: 220px; border-radius: var(--radius-lg);
+    border: 1px solid var(--border-soft);
+    background: repeating-linear-gradient(
+      -45deg,
+      oklch(94% 0.015 148) 0px, oklch(94% 0.015 148) 1px,
+      transparent 1px, transparent 12px
+    );
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    overflow: hidden; position: relative;
+  }
+  .map-placeholder-label {
+    font-family: monospace; font-size: 10px;
+    color: var(--green); text-align: center;
+    background: var(--bg / 0.9); padding: 8px 14px; border-radius: 6px;
+    line-height: 1.6;
+  }
+  .access-info { display: flex; flex-direction: column; gap: 20px; }
+  .access-row {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 12px;
+  }
+  .access-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--pink); font-weight: 500;
+    padding-top: 2px;
+  }
+  .access-value { font-size: 13.5px; color: var(--text); line-height: 1.75; }
+  .access-value small { font-size: 11.5px; color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: oklch(22% 0.015 55);
+    color: oklch(75% 0.01 55);
+    padding: 48px 24px 36px;
+  }
+  .footer-logo {
+    font-family: var(--ff-latin);
+    font-size: 24px; font-weight: 300;
+    letter-spacing: 0.04em; color: white;
+    margin-bottom: 10px;
+  }
+  .footer-logo span { color: var(--pink-mid); }
+  .footer-tagline { font-size: 12px; color: oklch(60% 0.01 55); line-height: 1.7; margin-bottom: 32px; letter-spacing: 0.04em; }
+  .footer-links {
+    display: flex; flex-wrap: wrap; gap: 16px 28px;
+    margin-bottom: 36px;
+  }
+  .footer-links a { font-size: 12px; color: oklch(60% 0.01 55); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--pink-mid); }
+  .footer-divider { height: 1px; background: oklch(35% 0.01 55); margin-bottom: 24px; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .footer-copy { font-size: 11px; color: oklch(45% 0.01 55); letter-spacing: 0.04em; }
+  .footer-sns { display: flex; gap: 16px; }
+  .footer-sns a { font-size: 11px; color: oklch(55% 0.01 55); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+  .footer-sns a:hover { color: var(--pink-mid); }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── TWEAKS PANEL ── */
+  #tweaks-panel {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: oklch(99% 0.005 55 / 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 16px;
+    width: 240px;
+    box-shadow: 0 8px 32px oklch(30% 0.01 55 / 0.15);
+    display: none;
+  }
+  #tweaks-panel h3 {
+    font-family: var(--ff-display);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.05em; margin-bottom: 16px;
+    color: var(--text);
+  }
+  .tweak-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .tweak-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; }
+  .tweak-options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tweak-btn {
+    font-size: 11px; padding: 5px 10px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg); cursor: pointer;
+    color: var(--text-mid); letter-spacing: 0.04em;
+    transition: all 0.15s; font-family: var(--ff-body);
+  }
+  .tweak-btn.active { background: var(--pink); border-color: var(--pink); color: white; }
+  .tweak-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: border-color 0.15s; }
+  .tweak-swatch.active { border-color: var(--text); }
+  .tweak-swatches { display: flex; gap: 6px; align-items: center; }
+
+  /* ── RESPONSIVE desktop ── */
+  @media (min-width: 768px) {
+    nav { padding: 24px 48px; }
+    .nav-hamburger { display: none; }
+    .nav-links { display: flex; }
+
+    section { padding: 100px 48px; }
+    .hero-inner { padding: 0 48px 80px; max-width: 600px; }
+
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .features-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .feature-item { grid-template-columns: 1fr; }
+    .feature-icon { margin-bottom: 4px; }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+    .access-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+
+    .form-grid .form-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 767px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero-h1 { font-size: 40px; }
+  }
+
+  /* ── SCROLL HIGHLIGHT on pricing ── */
+  .pricing-pane { display: none; }
+  .pricing-pane.active { display: block; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">hana<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">メニュー</a></li>
+    <li><a href="#features">強み</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#access">アクセス</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">ご予約</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mm-link">メニュー</a>
+  <a href="#features" class="mm-link">こだわり</a>
+  <a href="#testimonials" class="mm-link">お客様の声</a>
+  <a href="#pricing" class="mm-link">料金</a>
+  <a href="#access" class="mm-link">アクセス</a>
+  <a href="#booking" class="mm-cta">ご予約はこちら</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-img">
+    <div class="img-placeholder">
+      <div class="img-placeholder-label">photo: 日本人女性モデル<br>自然光・カフェ風内装<br>ナチュラル系ヘアスタイル</div>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-tag">hana. hair salon — 自由が丘</p>
+    <h1 class="hero-h1">髪も、心も、<br><em>やわらかく。</em></h1>
+    <p class="hero-sub">ダメージレスカラーと低刺激トリートメントで、あなた本来の美しさを引き出す。東京・自由が丘のナチュラルサロン。</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">予約する</a>
+      <a href="#services" class="btn-secondary">メニューを見る</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-tag reveal">Services</p>
+  <h2 class="section-title reveal reveal-delay-1">メニュー</h2>
+  <p class="section-desc reveal reveal-delay-2">あなたの髪質・ライフスタイルに合わせた、オーダーメイドの施術をご提供します。</p>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-img">
+        <div class="service-img-label">photo: カットシーン<br>自然光・サロン内装</div>
+      </div>
+      <div class="service-body">
+        <p class="service-number">01 — Cut</p>
+        <h3 class="service-name">カット</h3>
+        <p class="service-desc">骨格・髪質・生え癖を丁寧に診断。あなたの毎日をラクにするカットを。</p>
+        <span class="service-tag tag-green">骨格診断付き</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-img">
+        <div class="service-img-label">photo: カラーリング<br>外国人風・グラデーション</div>
+      </div>
+      <div class="service-body">
+        <p class="service-number">02 — Color</p>
+        <h3 class="service-name">カラー</h3>
+        <p class="service-desc">ダメージレス処方で叶える、透明感あふれる外国人風カラー。ケアブリーチ対応。</p>
+        <span class="service-tag tag-pink">ダメージレス</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-img">
+        <div class="service-img-label">photo: トリートメント<br>艶・ツヤ感・仕上がり</div>
+      </div>
+      <div class="service-body">
+        <p class="service-number">03 — Treatment</p>
+        <h3 class="service-name">トリートメント</h3>
+        <p class="service-desc">低刺激・高浸透処方で、内側からうるおう髪へ。サロン専売品を厳選使用。</p>
+        <span class="service-tag tag-green">低刺激処方</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <p class="section-tag reveal">Why hana.</p>
+  <h2 class="section-title reveal reveal-delay-1">hana.が<br>選ばれる3つの理由</h2>
+  <p class="section-desc reveal reveal-delay-2">髪と頭皮の健康を第一に考えた、こだわりのサービス。</p>
+  <div class="features-list">
+    <div class="feature-item reveal reveal-delay-1">
+      <div class="feature-icon fi-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--pink)">
+          <path d="M12 3c-1.2 5.4-5 7-5 11a5 5 0 0010 0c0-4-3.8-5.6-5-11z"/>
+          <path d="M9 17.5c.7.3 1.3.5 2 .5s1.3-.2 2-.5"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="feature-name">ダメージレス<br>カラー技術</h3>
+        <p class="feature-text">独自の低ダメージ処方と施術技術で、繰り返しカラーしても傷みにくい。毛先までツヤのある仕上がりを実現します。</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-2">
+      <div class="feature-icon fi-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--green)">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8 12s1 3 4 3 4-3 4-3"/>
+          <path d="M9 9h.01M15 9h.01"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="feature-name">外国人風カラーの<br>スペシャリスト</h3>
+        <p class="feature-text">韓国・北欧インスパイアのトレンドカラーに精通。あなたの肌トーンに合わせた絶妙なカラーをご提案します。</p>
+      </div>
+    </div>
+    <div class="feature-item reveal reveal-delay-3">
+      <div class="feature-icon fi-warm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="oklch(55% 0.09 70)">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="feature-name">頭皮・低刺激<br>トリートメント</h3>
+        <p class="feature-text">敏感な頭皮や傷んだ髪にも対応した低刺激ケア。施術後もやわらかくしなやかな手触りが続きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-tag reveal">Reviews</p>
+  <h2 class="section-title reveal reveal-delay-1">お客様の声</h2>
+  <p class="section-desc reveal reveal-delay-2">実際にご来店されたお客様からのご感想です。</p>
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">ブリーチを何度もしていたのに、こんなに傷みを感じなかったのは初めて。カウンセリングも丁寧で、理想通りのベージュカラーになりました。</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">photo</div>
+        <div>
+          <p class="testi-name">K.M さん</p>
+          <p class="testi-meta">26歳 / カラー+トリートメント</p>
+        </div>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">韓国っぽい前髪にしたくて来店。スタイリストさんが顔型を見ながら一緒に決めてくれて、毎朝セットが楽しくなりました！</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">photo</div>
+        <div>
+          <p class="testi-name">Y.T さん</p>
+          <p class="testi-meta">22歳 / カット+スタイリング</p>
+        </div>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">自由が丘の雰囲気にぴったりの落ち着いたサロン。頭皮が敏感なのですが、施術中も全く刺激を感じず、翌日も頭皮が荒れませんでした。</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">photo</div>
+        <div>
+          <p class="testi-name">R.S さん</p>
+          <p class="testi-meta">31歳 / 頭皮ケア+トリートメント</p>
+        </div>
+        <span class="testi-stars">★★★★★</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-tag reveal">Price</p>
+  <h2 class="section-title reveal reveal-delay-1">料金表</h2>
+  <p class="section-desc reveal reveal-delay-2">全て税込み表示です。カウンセリングにより変動する場合があります。</p>
+  <div class="reveal reveal-delay-2">
+    <div class="pricing-tabs">
+      <button class="ptab active" data-tab="cut">カット</button>
+      <button class="ptab" data-tab="color">カラー</button>
+      <button class="ptab" data-tab="treatment">トリートメント</button>
+    </div>
+    <div class="pricing-pane active" id="pane-cut">
+      <div class="pricing-table">
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">カット</div><div class="pricing-row-detail">シャンプー・ブロー込み</div></div>
+          <div class="pricing-price">¥6,600</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">カット + スタイリング</div><div class="pricing-row-detail">仕上げのスタイリング込み</div></div>
+          <div class="pricing-price">¥7,700</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">前髪カット</div><div class="pricing-row-detail">単品メニュー</div></div>
+          <div class="pricing-price">¥1,650</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">縮毛矯正 + カット</div><div class="pricing-row-detail">ダメージレス処方</div></div>
+          <div class="pricing-price">¥22,000<small> 〜</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-pane" id="pane-color">
+      <div class="pricing-table">
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">リタッチカラー</div><div class="pricing-row-detail">根元3cm以内</div></div>
+          <div class="pricing-price">¥7,700</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">フルカラー</div><div class="pricing-row-detail">全体染め・ケアカラー</div></div>
+          <div class="pricing-price">¥11,000</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">ハイライト / バレイヤージュ</div><div class="pricing-row-detail">外国人風・立体感</div></div>
+          <div class="pricing-price">¥16,500<small> 〜</small></div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">ケアブリーチ</div><div class="pricing-row-detail">ダメージレス処方込み</div></div>
+          <div class="pricing-price">¥13,200<small> 〜</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-pane" id="pane-treatment">
+      <div class="pricing-table">
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">ベーシックトリートメント</div><div class="pricing-row-detail">毎日のケアとして</div></div>
+          <div class="pricing-price">¥3,300</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">集中トリートメント</div><div class="pricing-row-detail">ダメージ・乾燥対策</div></div>
+          <div class="pricing-price">¥6,600</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">頭皮スパ</div><div class="pricing-row-detail">低刺激・リラクゼーション</div></div>
+          <div class="pricing-price">¥8,800</div>
+        </div>
+        <div class="pricing-row">
+          <div><div class="pricing-row-name">髪質改善トリートメント</div><div class="pricing-row-detail">酸性ストレート系</div></div>
+          <div class="pricing-price">¥19,800<small> 〜</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="pricing-note">※ 価格はすべて税込みです。髪の長さ・状態により変動する場合があります。詳細はカウンセリングにてご確認ください。</p>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <p class="section-tag reveal">Reservation</p>
+  <h2 class="section-title reveal reveal-delay-1">ご予約</h2>
+  <p class="section-desc reveal reveal-delay-2">ご予約はフォームまたはお電話にて承っております。</p>
+  <div class="form-wrap reveal reveal-delay-2">
+    <div id="bookingForm">
+      <div class="form-grid">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">お名前 <span style="color:var(--pink)">*</span></label>
+            <input class="form-input" type="text" placeholder="山田 花子" id="fname">
+          </div>
+          <div class="form-group">
+            <label class="form-label">フリガナ</label>
+            <input class="form-input" type="text" placeholder="ヤマダ ハナコ">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">電話番号 <span style="color:var(--pink)">*</span></label>
+          <input class="form-input" type="tel" placeholder="090-0000-0000" id="fphone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">メールアドレス</label>
+          <input class="form-input" type="email" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ご希望メニュー <span style="color:var(--pink)">*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="fmenu">
+              <option value="" disabled selected>選択してください</option>
+              <option>カット</option>
+              <option>カラー</option>
+              <option>カット + カラー</option>
+              <option>トリートメント</option>
+              <option>カット + カラー + トリートメント</option>
+              <option>ヘアセット</option>
+              <option>頭皮スパ</option>
+              <option>その他（ご相談）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ご希望日</label>
+            <input class="form-input" type="date" id="fdate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ご希望時間</label>
+            <div class="form-select-wrap">
+              <select class="form-select">
+                <option value="" disabled selected>時間帯</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>12:00</option>
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+                <option>18:00</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ご要望・ご相談</label>
+          <textarea class="form-textarea" placeholder="お悩みやご希望のスタイルなど、お気軽にどうぞ。"></textarea>
+        </div>
+        <button class="form-submit" id="submitBtn">予約リクエストを送る</button>
+      </div>
+    </div>
+    <div class="booking-success" id="bookingSuccess">
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3 class="success-title">ご予約を受け付けました</h3>
+      <p class="success-text">ご登録のメール・電話番号宛に<br>確認のご連絡をお送りします。<br>ご来店をお待ちしております。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <p class="section-tag reveal">Access</p>
+  <h2 class="section-title reveal reveal-delay-1">アクセス</h2>
+  <div class="access-grid">
+    <div class="map-placeholder reveal reveal-delay-1">
+      <div class="map-placeholder-label">map: 自由が丘周辺<br>Google Maps 埋め込み</div>
+    </div>
+    <div class="access-info reveal reveal-delay-2">
+      <div class="access-row">
+        <p class="access-label">住所</p>
+        <p class="access-value">東京都目黒区自由が丘2-XX-XX<br><small>〒152-0035</small></p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">最寄駅</p>
+        <p class="access-value">東急東横線・大井町線<br>自由が丘駅 徒歩5分</p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">営業時間</p>
+        <p class="access-value">平日 10:00 〜 20:00<br>土日祝 9:00 〜 19:00</p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">定休日</p>
+        <p class="access-value">毎週火曜日<br><small>※祝日の場合は営業</small></p>
+      </div>
+      <div class="access-row">
+        <p class="access-label">電話</p>
+        <p class="access-value"><a href="tel:0312345678" style="color:var(--pink);text-decoration:none;">03-1234-5678</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">hana<span>.</span></div>
+  <p class="footer-tagline">髪も、心も、やわらかく。<br>東京・自由が丘のナチュラルヘアサロン</p>
+  <div class="footer-links">
+    <a href="#services">メニュー</a>
+    <a href="#features">こだわり</a>
+    <a href="#testimonials">お客様の声</a>
+    <a href="#pricing">料金表</a>
+    <a href="#booking">ご予約</a>
+    <a href="#access">アクセス</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 hana. hair salon. All rights reserved.</p>
+    <div class="footer-sns">
+      <a href="#">Instagram</a>
+      <a href="#">LINE</a>
+      <a href="#">HotPepper</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <h3>Tweaks</h3>
+  <div class="tweak-row">
+    <p class="tweak-label">アクセントカラー</p>
+    <div class="tweak-swatches" id="colorSwatches">
+      <div class="tweak-swatch active" data-color="pink" style="background:oklch(72% 0.09 12)" title="くすみピンク"></div>
+      <div class="tweak-swatch" data-color="mauve" style="background:oklch(65% 0.1 330)" title="モーヴ"></div>
+      <div class="tweak-swatch" data-color="clay" style="background:oklch(60% 0.09 40)" title="クレイ"></div>
+      <div class="tweak-swatch" data-color="sage" style="background:oklch(60% 0.09 148)" title="セージ"></div>
+    </div>
+  </div>
+  <div class="tweak-row">
+    <p class="tweak-label">フォントスタイル</p>
+    <div class="tweak-options">
+      <button class="tweak-btn active" data-font="mincho">明朝体</button>
+      <button class="tweak-btn" data-font="gothic">ゴシック</button>
+    </div>
+  </div>
+  <div class="tweak-row">
+    <p class="tweak-label">背景トーン</p>
+    <div class="tweak-options">
+      <button class="tweak-btn active" data-bg="warm">ウォーム</button>
+      <button class="tweak-btn" data-bg="cool">クール</button>
+      <button class="tweak-btn" data-bg="pure">ホワイト</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive: true});
+
+// ── HAMBURGER ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── PRICING TABS ──
+document.querySelectorAll('.ptab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pricing-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── BOOKING FORM ──
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const menu = document.getElementById('fmenu').value;
+  if (!name || !phone || !menu) {
+    alert('お名前・電話番号・メニューをご入力ください。');
+    return;
+  }
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('bookingSuccess').classList.add('show');
+});
+
+// ── TWEAKS ──
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').style.display = 'block';
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({type: '__edit_mode_available'}, '*');
+
+const colorMap = {
+  pink:  { '--pink': 'oklch(72% 0.09 12)',  '--pink-light': 'oklch(94% 0.03 12)',  '--pink-mid': 'oklch(87% 0.055 12)' },
+  mauve: { '--pink': 'oklch(65% 0.10 330)', '--pink-light': 'oklch(94% 0.03 330)', '--pink-mid': 'oklch(87% 0.055 330)' },
+  clay:  { '--pink': 'oklch(60% 0.09 40)',  '--pink-light': 'oklch(94% 0.03 40)',  '--pink-mid': 'oklch(87% 0.05 40)' },
+  sage:  { '--pink': 'oklch(58% 0.09 148)', '--pink-light': 'oklch(94% 0.03 148)', '--pink-mid': 'oklch(85% 0.05 148)' },
+};
+document.querySelectorAll('[data-color]').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('[data-color]').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    const vars = colorMap[sw.dataset.color];
+    Object.entries(vars).forEach(([k,v]) => document.documentElement.style.setProperty(k, v));
+  });
+});
+document.querySelectorAll('[data-font]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const ff = btn.dataset.font === 'mincho'
+      ? "'Shippori Mincho', serif"
+      : "'Noto Sans JP', sans-serif";
+    document.documentElement.style.setProperty('--ff-display', ff);
+  });
+});
+const bgMap = {
+  warm:  { '--bg': 'oklch(98.5% 0.008 55)', '--bg-warm': 'oklch(96.5% 0.014 50)', '--bg-section': 'oklch(97.5% 0.01 60)' },
+  cool:  { '--bg': 'oklch(98.5% 0.006 220)', '--bg-warm': 'oklch(96.5% 0.012 220)', '--bg-section': 'oklch(97.5% 0.008 220)' },
+  pure:  { '--bg': 'oklch(100% 0 0)', '--bg-warm': 'oklch(98% 0.005 55)', '--bg-section': 'oklch(99% 0.004 55)' },
+};
+document.querySelectorAll('[data-bg]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-bg]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const vars = bgMap[btn.dataset.bg];
+    Object.entries(vars).forEach(([k,v]) => document.documentElement.style.setProperty(k, v));
+  });
+});
+</script>
+
+</body>
+</html>
